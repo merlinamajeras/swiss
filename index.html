@@ -119,23 +119,19 @@
   .shield p{color:var(--gray)}
   @media (max-width:880px){.split,.shields{grid-template-columns:1fr}}
 
-  /* EPISODE (storyboard) */
-  .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:60px}
-  .frame{display:flex;flex-direction:column;gap:14px}
-  .screen{aspect-ratio:9/16;border-radius:28px;border:6px solid var(--ink);background:linear-gradient(170deg,#fff,var(--pink));display:flex;flex-direction:column;justify-content:space-between;padding:16px 12px;position:relative;overflow:hidden;box-shadow:0 30px 60px -36px rgba(43,37,48,.5)}
-  .frame:nth-child(3) .screen{background:linear-gradient(170deg,#3a3240,var(--ink))}
-  .frame:nth-child(4) .screen{background:linear-gradient(170deg,#E0204F,var(--red))}
-  .frame:nth-child(3) .tc,.frame:nth-child(4) .tc{color:rgba(255,255,255,.7)}
-  .tc{font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--muted);display:flex;justify-content:space-between;position:relative;z-index:2}
-  .ost{font-size:14px;font-weight:600;line-height:1.25;background:var(--white);border-radius:12px;padding:9px 12px;align-self:flex-start;max-width:94%;position:relative;z-index:2;box-shadow:0 8px 20px -10px rgba(43,37,48,.3)}
-  .screen .emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(46px,5vw,70px)}
-  .screen .sw{position:absolute;left:50%;bottom:-6%;width:78%;transform:translateX(-50%)}
-  .frame:nth-child(3) .emoji{animation:wobble 1.6s ease-in-out infinite}
-  @keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-6px)}}
-  .frame h3{font-size:19px;letter-spacing:-.01em}
-  .frame p{font-size:14px;color:var(--gray)}
-  @media (max-width:1060px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media (max-width:640px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  /* EPISODE (compact flow) */
+  .ep-sec{padding:70px 0}
+  .flow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px;counter-reset:f}
+  .flow li{position:relative;background:var(--bg);border-radius:var(--r-md);padding:20px 20px 22px}
+  .flow li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:8px;background:var(--red);border-radius:2px;transform:translateY(-50%) rotate(45deg);z-index:1}
+  .flow b{font-family:var(--head);font-size:12px;color:var(--red);letter-spacing:.08em}
+  .flow h3{font-size:19px;margin:10px 0 6px;letter-spacing:-.01em}
+  .flow p{font-size:14px;color:var(--gray);line-height:1.4}
+  .flow li.hl{background:var(--red);color:var(--white)}
+  .flow li.hl b,.flow li.hl p{color:rgba(255,255,255,.85)}
+  .flow li.hl::after{background:var(--ink)}
+  @media (max-width:980px){.flow{grid-template-columns:1fr 1fr}.flow li::after{display:none}}
+  @media (max-width:520px){.flow{grid-template-columns:1fr}}
 
   /* PRODUCTS (tabs) */
   .tabs{display:inline-flex;gap:4px;padding:5px;max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:999px;background:var(--white);border:1px solid var(--line);margin-top:40px}
@@ -190,8 +186,22 @@
   @media (max-width:880px){.reach-top{grid-template-columns:1fr}.card{padding:32px}}
   @media (max-width:560px){.people{grid-template-columns:1fr}}
 
+  /* REELS (como la grilla de Instagram) */
+  .reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+  .reel{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink)}
+  .reel .user{font-weight:600;font-size:14px;padding:0 2px}
+  .reel .cover{position:relative;aspect-ratio:9/16;border-radius:var(--r-sm);overflow:hidden;background:var(--ink)}
+  .reel .cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .reel:hover .cover img{transform:scale(1.04)}
+  .reel .cover::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .reel .stat{position:absolute;left:12px;bottom:10px;z-index:1;display:flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .reel .stat svg{width:18px;height:18px}
+  .reels-head{margin-top:72px}
+  .reels-head h3{font-size:clamp(26px,2.6vw,36px)}
+  @media (max-width:1060px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
   /* WHY */
-  .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
   .why .card{padding:36px;transition:.4s var(--ease)}
   .why .card:hover{border-color:var(--red);transform:translateY(-4px)}
   .why .n{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--pink);color:var(--red);font-family:var(--head);font-weight:800;font-size:14px}
@@ -213,9 +223,8 @@
   .when .kicker{color:rgba(255,255,255,.8)}
   .when .month{font-family:var(--head);font-weight:800;font-size:clamp(60px,7vw,104px);line-height:.9;letter-spacing:-.04em}
   .when p{color:rgba(255,255,255,.88)}
-  .when .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:260px}
-  .when .cal i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.18)}
-  .when .cal i.on{background:var(--white)}
+  .when .sw-when{position:absolute;right:-10px;top:24px;width:46%;max-width:230px;transform:rotate(8deg);filter:drop-shadow(0 20px 30px rgba(0,0,0,.25));pointer-events:none}
+  .when>*:not(.sw-when){position:relative;z-index:1}
   @media (max-width:880px){.deliv{grid-template-columns:1fr}.row{grid-template-columns:70px 1fr}}
 
   /* CLOSE */
@@ -288,7 +297,7 @@
   <ol>
     <li><a href="#portada">Portada</a></li>
     <li><a href="#idea">La idea</a></li>
-    <li><a href="#episodio">Un episodio</a></li>
+    <li><a href="#episodio">El episodio</a></li>
     <li><a href="#productos">Qué comunicamos</a></li>
     <li><a href="#creadores">Los creadores</a></li>
     <li><a href="#porque">Por qué Swiss</a></li>
@@ -353,32 +362,16 @@
 </section>
 
 <!-- EPISODIO -->
-<section id="episodio" style="background:var(--white)">
+<section id="episodio" class="ep-sec" style="background:var(--white)">
   <div class="wrap">
-    <span class="kicker rv"><span class="cross"><i></i><i></i><i></i><i></i></span>Un episodio</span>
-    <h2 class="rv" style="margin-top:26px">Cinco momentos.<br><em>Menos de un minuto y medio.</em></h2>
-    <div class="board">
-      <div class="frame rv">
-        <div class="screen"><div class="tc"><span>00:00</span><span>01</span></div><span class="emoji">🏋️</span><span class="ost">«¿Quién hace la sentadilla más prolija?»</span></div>
-        <h3>El desafío</h3><p>Los cuatro arrancan con un ejercicio. El gancho es la competencia, en los primeros 2 segundos.</p>
-      </div>
-      <div class="frame rv">
-        <div class="screen"><div class="tc"><span>00:12</span><span>02</span></div><span class="emoji">🧐</span><span class="ost">«Esa rodilla, hermano…»</span></div>
-        <h3>La corrección</h3><p>Se marcan los errores entre ellos, con humor. La técnica se explica sin que parezca una clase.</p>
-      </div>
-      <div class="frame rv">
-        <div class="screen"><div class="tc"><span>00:35</span><span>03</span></div><span class="emoji">👟</span><span class="ost">¡La zapatilla! 😱</span></div>
-        <h3>El imprevisto</h3><p>Un cordón desatado, una toalla en el piso. Exagerado y actuado: pasa aunque entrenes bien.</p>
-      </div>
-      <div class="frame rv">
-        <div class="screen"><div class="tc"><span>00:45</span><span>04</span></div><img class="sw" src="assets/swity.png" alt=""><span class="ost">«Tranqui, estás cubierto»</span></div>
-        <h3>Entra Swiss</h3><p>El mensaje de la marca aparece como parte del chiste, con el producto que Swiss quiera priorizar.</p>
-      </div>
-      <div class="frame rv">
-        <div class="screen"><div class="tc"><span>01:10</span><span>05</span></div><span class="emoji">💬</span><span class="ost">«¿Qué ejercicio te cuesta a vos?»</span></div>
-        <h3>La comunidad</h3><p>Cierre con pregunta a la audiencia: los comentarios dan ideas para el próximo episodio.</p>
-      </div>
-    </div>
+    <span class="kicker rv"><span class="cross"><i></i><i></i><i></i><i></i></span>Así es un episodio</span>
+    <ol class="flow rv">
+      <li><b>01</b><h3>El desafío</h3><p>Los cuatro compiten por la técnica más prolija.</p></li>
+      <li><b>02</b><h3>La corrección</h3><p>Se marcan los errores entre ellos, con humor.</p></li>
+      <li><b>03</b><h3>El imprevisto</h3><p>Una zapatilla desatada, una toalla en el piso.</p></li>
+      <li class="hl"><b>04</b><h3>Entra Swiss</h3><p>«Tranqui, estás cubierto».</p></li>
+      <li><b>05</b><h3>La comunidad</h3><p>«¿Qué ejercicio te cuesta a vos?»</p></li>
+    </ol>
   </div>
 </section>
 
@@ -499,6 +492,14 @@
       </article>
     </div>
     <p class="note rv">Seguidores a noviembre de 2026.</p>
+
+    <div class="reels-head rv"><div><span class="kicker"><span class="cross"><i></i><i></i><i></i><i></i></span>Así entrenan hoy</span><h3 style="margin-top:14px">Un reel de cada uno.</h3></div></div>
+    <div class="reels">
+      <a class="reel rv" href="https://www.instagram.com/reel/Dfx6ZHBj8f0/" target="_blank" rel="noopener"><span class="user">@julisavioli</span><span class="cover"><img src="assets/reel-juli.jpg" alt="Reel de @julisavioli" loading="lazy"><span class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.3 9.2 1 12c1.3 2.8 5.5 7 11 7s9.7-4.2 11-7c-1.3-2.8-5.5-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" fill="currentColor"/></svg><span>1 M</span></span></span></a>
+      <a class="reel rv" href="https://www.instagram.com/reel/Dbgny56uG06/" target="_blank" rel="noopener"><span class="user">@lucasmonopoli</span><span class="cover"><img src="assets/reel-lucas.jpg" alt="Reel de @lucasmonopoli" loading="lazy"><span class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.3 9.2 1 12c1.3 2.8 5.5 7 11 7s9.7-4.2 11-7c-1.3-2.8-5.5-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" fill="currentColor"/></svg><span>73,5 mil</span></span></span></a>
+      <a class="reel rv" href="https://www.instagram.com/reel/DfSTAwTPuOX/" target="_blank" rel="noopener"><span class="user">@genapedrazzoli</span><span class="cover"><img src="assets/reel-gena.jpg" alt="Reel de @genapedrazzoli" loading="lazy"><span class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.3 9.2 1 12c1.3 2.8 5.5 7 11 7s9.7-4.2 11-7c-1.3-2.8-5.5-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" fill="currentColor"/></svg><span>14,8 mil</span></span></span></a>
+      <a class="reel rv" href="https://www.instagram.com/reel/DUb9CEAjoKk/" target="_blank" rel="noopener"><span class="user">@grassonico</span><span class="cover"><img src="assets/reel-nico.jpg" alt="Reel de @grassonico" loading="lazy"><span class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.3 9.2 1 12c1.3 2.8 5.5 7 11 7s9.7-4.2 11-7c-1.3-2.8-5.5-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" fill="currentColor"/></svg><span>16,7 mil</span></span></span></a>
+    </div>
   </div>
 </section>
 
@@ -532,8 +533,8 @@
       </div>
       <div class="card when rv">
         <span class="kicker">Cuándo</span>
+        <img class="sw-when" src="assets/swity.png" alt="">
         <div><div class="month">Enero</div><p style="margin-top:14px">Es el mes con más altas en gimnasios: la gente arranca a entrenar y busca cómo hacerlo bien.</p></div>
-        <div class="cal" aria-hidden="true" id="cal"></div>
       </div>
     </div>
   </div>
@@ -619,9 +620,6 @@
   };
   buddy.addEventListener('click',kick);buddy.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();kick()}});
 
-  // January calendar (Jan 2027 starts Friday)
-  const cal=document.getElementById('cal');
-  for(let i=0;i<35;i++){const d=document.createElement('i');const day=i-4+1;if(day>=1&&day<=31)d.classList.add('on');if(day<1||day>31)d.style.opacity='.35';cal.appendChild(d)}
 </script>
 </body>
 </html>
